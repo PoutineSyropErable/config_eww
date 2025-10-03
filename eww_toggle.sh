@@ -1,7 +1,7 @@
 #!/bin/bash
 
-if eww active-windows | grep -q "sidebar"; then
-	eww close sidebar
+if eww active-windows | grep -q "topbar"; then
+	eww close topbar
 else
-	eww open sidebar
+	eww open topbar
 fi
