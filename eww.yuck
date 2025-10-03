@@ -1,67 +1,75 @@
-;; Main configuration
-(defvars
-  :timeformat "%H:%M"
-  :dateformat "%a, %b %d"
-)
+(defwidget bar []
+  (centerbox :orientation "h"
+    (workspaces)
+    (music)
+    (sidestuff)))
 
-;; Workspaces widget
+(defwidget sidestuff []
+  (box :class "sidestuff" :orientation "h" :space-evenly false :halign "end"
+    (metric :label "🔊"
+            :value volume
+            :onchange "amixer -D pulse sset Master {}%")
+    (metric :label ""
+            :value {EWW_RAM.used_mem_perc}
+            :onchange "")
+    (metric :label "💾"
+            :value {round((1 - (EWW_DISK["/"].free / EWW_DISK["/"].total)) * 100, 0)}
+            :onchange "")
+    time))
+
 (defwidget workspaces []
   (box :class "workspaces"
-    (for workspace in $(hyprctl workspaces -j | jq -r '.[] | "\(.id) \(.name)"')
-      (button :onclick "hyprctl dispatch workspace ${workspace.id}" "${workspace.name}")
-    )
-  )
-)
+       :orientation "h"
+       :space-evenly true
+       :halign "start"
+       :spacing 10
+    (button :onclick "wmctrl -s 0" 1)
+    (button :onclick "wmctrl -s 1" 2)
+    (button :onclick "wmctrl -s 2" 3)
+    (button :onclick "wmctrl -s 3" 4)
+    (button :onclick "wmctrl -s 4" 5)
+    (button :onclick "wmctrl -s 5" 6)
+    (button :onclick "wmctrl -s 6" 7)
+    (button :onclick "wmctrl -s 7" 8)
+    (button :onclick "wmctrl -s 8" 9)))
 
-;; System tray
-(defwidget systray []
-  (box :class "systray"
-    ;; You can add tray items here
-    (label :text "")
-    (label :text "")
-  )
-)
+(defwidget music []
+  (box :class "music"
+       :orientation "h"
+       :space-evenly false
+       :halign "center"
+    {music != "" ? "🎵${music}" : ""}))
 
-;; Clock widget
-(defwidget clock []
-  (box :class "clock"
-    (label :text $(date +"${timeformat}") :onclick "eww open calendar")
-  )
-)
 
-;; Main bar
-(defwidget bar []
-  (box :class "bar" :space-evenly false
-    (workspaces)
-    (box :halign "center" (clock))
-    (box :halign "end" (systray))
-  )
-)
+(defwidget metric [label value onchange]
+  (box :orientation "h"
+       :class "metric"
+       :space-evenly false
+    (box :class "label" label)
+    (scale :min 0
+           :max 101
+           :active {onchange != ""}
+           :value value
+           :onchange onchange)))
 
-;; Calendar popup
-(defwidget calendar []
-  (box :class "calendar-widget"
-    (label :class "calendar-title" :text "Calendar")
-    (box :class "calendar-content"
-      (label :text $(date +"${dateformat}"))
-      (label :text $(cal -h))
-    )
-    (button :text "Close" :onclick "eww close calendar")
-  )
-)
 
-;; Define windows
+
+(deflisten music :initial ""
+  "playerctl --follow metadata --format '{{ artist }} - {{ title }}' || true")
+
+(defpoll volume :interval "1s"
+  "scripts/getvol")
+
+(defpoll time :interval "10s"
+  "date '+%H:%M %b %d, %Y'")
+
 (defwindow bar
   :monitor 0
-  :geometry (geometry :x "0px" :y "0px" :width "100%" :height "40px")
-  :reserve (struts :side "top" :distance "40px")
-  :stacking "bg"
-  bar
-)
-
-(defwindow calendar
-  :monitor 0
-  :geometry (geometry :x "75%" :y "45px" :width "300px" :height "400px")
-  :stacking "fg"
-  calendar
-)
+  :windowtype "dock"
+  :geometry (geometry :x "0%"
+                      :y "0%"
+                      :width "90%"
+                      :height "10px"
+                      :anchor "top center")
+  :reserve (struts :side "top" :distance "4%")
+  (bar))

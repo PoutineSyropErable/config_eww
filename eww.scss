@@ -1,72 +1,42 @@
 * {
-  all: unset;
-  font-family: "JetBrains Mono Nerd Font";
-  font-size: 12px;
+  all: unset; // Unsets everything so you can style everything from scratch
 }
 
+// Global Styles
 .bar {
-  background-color: rgba(30, 30, 46, 0.95);
-  color: #cdd6f4;
-  padding: 0 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #3a3a3a;
+  color: #b0b4bc;
+  padding: 10px;
 }
 
-.workspaces {
-  padding: 4px;
-  background-color: rgba(17, 17, 27, 0.6);
-  border-radius: 8px;
+// Styles on classes (see eww.yuck for more information)
+
+.sidestuff slider {
+  all: unset;
+  color: #ffd5cd;
 }
 
-.workspaces button {
-  padding: 4px 8px;
-  border-radius: 4px;
-  background-color: transparent;
-  transition: all 0.2s ease;
+.metric scale trough highlight {
+  all: unset;
+  background-color: #D35D6E;
+  color: #000000;
+  border-radius: 10px;
+}
+
+.metric scale trough {
+  all: unset;
+  background-color: #4e4e4e;
+  border-radius: 50px;
+  min-height: 3px;
+  min-width: 50px;
+  margin-left: 10px;
+  margin-right: 20px;
+}
+
+.label-ram {
+  font-size: large;
 }
 
 .workspaces button:hover {
-  background-color: rgba(137, 180, 250, 0.2);
-}
-
-.workspaces button:active {
-  background-color: rgba(137, 180, 250, 0.4);
-}
-
-.clock {
-  padding: 4px 12px;
-  background-color: rgba(17, 17, 27, 0.6);
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-
-.clock:hover {
-  background-color: rgba(166, 227, 161, 0.2);
-}
-
-.systray {
-  padding: 4px 12px;
-  background-color: rgba(17, 17, 27, 0.6);
-  border-radius: 8px;
-}
-
-.calendar-widget {
-  background-color: rgba(30, 30, 46, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 16px;
-  color: #cdd6f4;
-}
-
-.calendar-title {
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-.calendar-content {
-  margin: 12px 0;
-}
-
-.calendar-content label {
-  font-size: 11px;
+  color: #D35D6E;
 }
